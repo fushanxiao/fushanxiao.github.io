@@ -6,80 +6,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>温馨提示</title>
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
-            font-family: "楷体", "Microsoft YaHei", sans-serif;
-            overflow: hidden;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+     body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e8d3d0, #d8e2dc);
+    font-family: "楷体", "Microsoft YaHei", sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        .surprise-window {
-            position: fixed;
-            width: 240px;
-            height: 50px;
-            background: pink;
-            border: 2px solid #ff69b4;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            font-size: 17px;
-            font-weight: bold;
-            color: #d23669;
-            z-index: 1000;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
+.surprise-window {
+    position: fixed;
+    width: 240px;
+    height: 50px;
+    background: #e6c9c9; /* 莫兰迪粉 */
+    border: 2px solid #c8a8a8; /* 莫兰迪深粉 */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    color: #8b6b6b; /* 莫兰迪棕 */
+    z-index: 1000;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
 
-        .surprise-window:hover {
-            transform: scale(1.05);
-        }
+.surprise-window:hover {
+    transform: scale(1.05);
+}
 
-        .main-message {
-            text-align: center;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
+.main-message {
+    text-align: center;
+    color: #6d6875; /* 莫兰迪紫灰 */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
 
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 20px;
-        }
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
 
-        p {
-            font-size: 1.2em;
-        }
+p {
+    font-size: 1.2em;
+}
 
-        .start-btn {
-            margin-top: 30px;
-            padding: 15px 30px;
-            font-size: 1.2em;
-            background: #ff6b6b;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            font-family: "楷体", sans-serif;
-            transition: all 0.3s ease;
-        }
+.start-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    background: #b8a9a9; /* 莫兰迪灰粉 */
+    color: #f8f4f4; /* 浅米白 */
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: "楷体", sans-serif;
+    transition: all 0.3s ease;
+}
 
-        .start-btn:hover {
-            background: #ff4757;
-            transform: scale(1.1);
-        }
+.start-btn:hover {
+    background: #9c8c8c; /* 深一度的莫兰迪灰粉 */
+    transform: scale(1.1);
+}
     </style>
 </head>
 
 <body>
     <div class="main-message">
-        <h1>🎉 请打开 🎉</h1>
+        <h1>🎉 曹小姐，请打开 🎉</h1>
         <p>点击按钮开始播放温馨消息</p>
         <button class="start-btn" onclick="startSurprise()">开始惊喜</button>
     </div>
