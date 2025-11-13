@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给曹欣雨的惊喜</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            font-family: "楷体", "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .surprise-window {
+            position: fixed;
+            width: 240px;
+            height: 50px;
+            background: pink;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            color: #d23669;
+            z-index: 1000;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .surprise-window:hover {
+            transform: scale(1.05);
+        }
+
+        .main-message {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+        }
+
+        .start-btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: "楷体", sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .start-btn:hover {
+            background: #ff4757;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-message">
+        <h1>🎉 给曹欣雨的惊喜 🎉</h1>
+        <p>点击按钮开始播放温馨消息</p>
+        <button class="start-btn" onclick="startSurprise()">开始惊喜</button>
+    </div>
+
+    <script>
+        // 温馨消息列表
+        const messages = [
+            '天天开心啊！',
+            '要记得微笑哦！',
+            '今天也要元气满满！',
+            '你是最棒的！',
+            '保持好心情～',
+            '记得照顾好自己',
+            '一切都会更好的！',
+            '要对自己好一点',
+            '愿你每天都有好心情',
+            '加油，你是最棒的！',
+            '别忘了休息一会儿',
+            '相信自己，你可以的！',
+            '保持乐观心态哦',
+            '记得多喝水～',
+            '今天也要开心呀',
+            '你是独一无二的',
+            '愿你被温柔以待',
+            '一切烦恼都会过去',
+            '保持积极心态',
+            '世界因你而美好',
+            '你的笑容很温暖',
+            '今天过得怎么样？',
+            '要好好吃饭哦',
+            '早点休息别熬夜',
+            '你是小太阳呀',
+            '保持可爱～',
+            '明天会更好',
+            '记得想我哦',
+            '你值得所有美好',
+            '保持好心情'
+        ];
+
+        let windowsCreated = 0;
+        const totalWindows = 50; // 可以调整弹窗数量
+        let surpriseInterval;
+
+        function createSurpriseWindow() {
+            if (windowsCreated >= totalWindows) {
+                clearInterval(surpriseInterval);
+                // 15秒后关闭所有窗口
+                setTimeout(closeAllWindows, 15000);
+                return;
+            }
+
+            const windowElement = document.createElement('div');
+            windowElement.className = 'surprise-window';
+
+            // 随机位置
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const randomX = Math.floor(Math.random() * (screenWidth - 240));
+            const randomY = Math.floor(Math.random() * (screenHeight - 50));
+
+            // 随机消息
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+
+            windowElement.style.left = randomX + 'px';
+            windowElement.style.top = randomY + 'px';
+            windowElement.textContent = randomMessage;
+
+            // 点击窗口可以关闭单个窗口
+            windowElement.onclick = function () {
+                this.remove();
+            };
+
+            document.body.appendChild(windowElement);
+            windowsCreated++;
+        }
+
+        function startSurprise() {
+            // 隐藏主消息
+            document.querySelector('.main-message').style.display = 'none';
+
+            // 开始创建弹窗
+            surpriseInterval = setInterval(createSurpriseWindow, 100);
+        }
+
+        function closeAllWindows() {
+            const windows = document.querySelectorAll('.surprise-window');
+            windows.forEach(window => {
+                window.remove();
+            });
+
+            // 显示结束消息
+            const endMessage = document.createElement('div');
+            endMessage.className = 'main-message';
+            endMessage.innerHTML = `
+                <h1>💝 祝福送达完成 💝</h1>
+                <p>希望曹欣雨天天开心！</p>
+                <button class="start-btn" onclick="location.reload()">再来一次</button>
+            `;
+            document.body.appendChild(endMessage);
+        }
+    </script>
+</body>
+
+</html>
