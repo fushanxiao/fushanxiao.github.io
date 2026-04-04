@@ -3,183 +3,552 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>温馨提示</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>奥特曼图片送祝福 | 点击换图换祝福</title>
     <style>
-     body {
-    margin: 0;
-    padding: 0;
-    background: linear-gradient(135deg, #e8d3d0, #d8e2dc);
-    font-family: "楷体", "Microsoft YaHei", sans-serif;
-    overflow: hidden;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.surprise-window {
-    position: fixed;
-    width: 240px;
-    height: 50px;
-    background: #e6c9c9; /* 莫兰迪粉 */
-    border: 2px solid #c8a8a8; /* 莫兰迪深粉 */
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    font-size: 17px;
-    font-weight: bold;
-    color: #8b6b6b; /* 莫兰迪棕 */
-    z-index: 1000;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 20% 30%, #0a1030, #010008);
+            font-family: 'Segoe UI', 'Poppins', 'Noto Sans CJK SC', system-ui, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
 
-.surprise-window:hover {
-    transform: scale(1.05);
-}
+        /* 星空闪烁背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 12% 25%, #fff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 1px at 85% 55%, #ffdd88, rgba(0, 0, 0, 0)),
+                radial-gradient(3px 2px at 45% 78%, #ffe0b3, rgba(0, 0, 0, 0)),
+                radial-gradient(1px 1px at 68% 18%, #ffffff, rgba(0, 0, 0, 0)),
+                radial-gradient(2px 2px at 93% 70%, #f0f0ff, rgba(0, 0, 0, 0));
+            background-repeat: no-repeat;
+            background-size: 220px 220px, 300px 300px, 280px 280px, 200px 200px, 260px 260px;
+            opacity: 0.8;
+            animation: starTwinkle 5s infinite alternate;
+        }
 
-.main-message {
-    text-align: center;
-    color: #6d6875; /* 莫兰迪紫灰 */
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-}
+        @keyframes starTwinkle {
+            0% {
+                opacity: 0.4;
+            }
 
-h1 {
-    font-size: 2.5em;
-    margin-bottom: 20px;
-}
+            100% {
+                opacity: 1;
+            }
+        }
 
-p {
-    font-size: 1.2em;
-}
+        /* 主卡片容器 */
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(12, 20, 45, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 4rem 2rem 4rem 2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 2rem 2rem 3rem;
+            transition: all 0.3s ease;
+        }
 
-.start-btn {
-    margin-top: 30px;
-    padding: 15px 30px;
-    font-size: 1.2em;
-    background: #b8a9a9; /* 莫兰迪灰粉 */
-    color: #f8f4f4; /* 浅米白 */
-    border: none;
-    border-radius: 25px;
-    cursor: pointer;
-    font-family: "楷体", sans-serif;
-    transition: all 0.3s ease;
-}
+        /* 内容区域 flex 布局 */
+        .blessing-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
 
-.start-btn:hover {
-    background: #9c8c8c; /* 深一度的莫兰迪灰粉 */
-    transform: scale(1.1);
-}
+        /* 奥特曼图片区域 */
+        .ultraman-area {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .ultraman-area:active {
+            transform: scale(0.97);
+        }
+
+        /* 图片容器与样式 */
+        .ultraman-img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 32px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(255, 215, 0, 0.4);
+            transition: all 0.2s ease-in-out;
+            object-fit: cover;
+            background: #111;
+            aspect-ratio: 1 / 1;
+        }
+
+        .ultraman-area:hover .ultraman-img {
+            transform: scale(1.02);
+            box-shadow: 0 25px 35px rgba(0, 0, 0, 0.6), 0 0 0 4px #ffcc66;
+            filter: brightness(1.05);
+        }
+
+        /* 图片闪光动画（点击时触发） */
+        .img-flash {
+            animation: imgGlow 0.25s ease-in-out 2;
+        }
+
+        @keyframes imgGlow {
+            0% {
+                filter: brightness(1) drop-shadow(0 0 0px gold);
+                box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(255, 215, 0, 0.4);
+            }
+
+            50% {
+                filter: brightness(1.3) drop-shadow(0 0 18px #ffcc44);
+                box-shadow: 0 20px 35px rgba(0, 0, 0, 0.6), 0 0 0 6px #ffdd77;
+            }
+
+            100% {
+                filter: brightness(1) drop-shadow(0 0 0px gold);
+                box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        /* 祝福卡片区域 */
+        .blessing-card {
+            flex: 1.2;
+            min-width: 260px;
+            background: linear-gradient(135deg, rgba(255, 250, 230, 0.96), rgba(255, 240, 200, 0.92));
+            backdrop-filter: blur(4px);
+            border-radius: 48px 32px 64px 32px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 200, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            transition: transform 0.2s;
+            text-align: center;
+        }
+
+        .greeting-text {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #b33a1c;
+            text-shadow: 2px 2px 0 #ffdd99;
+            margin-bottom: 0.75rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .greeting-text span {
+            font-size: 2rem;
+        }
+
+        .blessing-message {
+            font-size: 1.6rem;
+            line-height: 1.4;
+            font-weight: 600;
+            color: #1f2a44;
+            background: rgba(255, 255, 220, 0.7);
+            padding: 1rem 1rem;
+            border-radius: 40px;
+            margin: 1rem 0;
+            word-break: break-word;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05), 0 4px 10px rgba(0, 0, 0, 0.1);
+            font-family: 'Segoe UI', 'Noto Sans CJK SC', cursive;
+        }
+
+        .blessing-sub {
+            font-size: 0.9rem;
+            color: #6b3a1c;
+            margin-top: 8px;
+            opacity: 0.9;
+            background: #fbe9c3;
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 60px;
+        }
+
+        .action-button {
+            background: linear-gradient(120deg, #ffb347, #ff8c1a);
+            border: none;
+            margin-top: 20px;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: #2c1a0e;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #b4510e;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b4510e;
+        }
+
+        /* 光之粒子特效 */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.8rem;
+            z-index: 999;
+            animation: sparkleFly 0.7s ease-out forwards;
+        }
+
+        @keyframes sparkleFly {
+            0% {
+                opacity: 1;
+                transform: scale(0.3) translateY(0) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.2) translateY(-70px) rotate(20deg);
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #b9c8ff;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            padding-top: 1.2rem;
+        }
+
+        @media (max-width: 680px) {
+            .hero-container {
+                padding: 1rem;
+            }
+
+            .blessing-message {
+                font-size: 1.2rem;
+            }
+
+            .greeting-text {
+                font-size: 1.3rem;
+            }
+
+            .ultraman-img {
+                max-width: 260px;
+            }
+
+            .action-button {
+                padding: 8px 20px;
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 
 <body>
-    <div class="main-message">
-        <h1>🎉 曹小姐，请打开 🎉</h1>
-        <p>点击按钮开始播放温馨消息</p>
-        <button class="start-btn" onclick="startSurprise()">开始惊喜</button>
+
+    <div class="hero-container">
+        <div class="blessing-content">
+            <!-- 奥特曼图片区域（点击换图+祝福） -->
+            <div class="ultraman-area" id="ultramanClickArea">
+                <img class="ultraman-img" id="ultramanImage"
+                    src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400&h=400&fit=crop" alt="奥特曼图片">
+                <!-- 上面是一个示例奥特曼图片（来自unsplash，类似特摄风格），您可替换下面数组中的所有图片地址 -->
+            </div>
+
+            <!-- 祝福卡片区域 -->
+            <div class="blessing-card">
+                <div class="greeting-text">
+                    <span>🦸‍♂️</span> 奥特曼 · 光之祝福 <span>✨</span>
+                </div>
+                <div class="blessing-message" id="blessingMessage">
+                    愿光明与你同在，永远心怀勇气！
+                </div>
+                <div class="blessing-sub">
+                    🌟 点击奥特曼图片「画」新图+给郝老板送祝福 | 按钮只换祝福 🌟
+                </div>
+                <button class="action-button" id="blessBtn">
+                    ⚡ 光之祈愿 ⚡
+                </button>
+            </div>
+        </div>
+        <footer>
+            💫 点击图片随机切换奥特曼图片 & 送上光之祝福 💫
+        </footer>
     </div>
 
     <script>
-        // 温馨消息列表
-        const messages = [
-            '天天开心啊！',
-            '要记得微笑哦！',
-            '今天也要元气满满！',
-            '你是最棒的！',
-            '保持好心情～',
-            '记得照顾好自己',
-            '一切都会更好的！',
-            '要对自己好一点',
-            '愿你每天都有好心情',
-            '加油，你是最棒的！',
-            '别忘了休息一会儿',
-            '相信自己，你可以的！',
-            '保持乐观心态哦',
-            '记得多喝水～',
-            '今天也要开心呀',
-            '你是独一无二的',
-            '愿你被温柔以待',
-            '一切烦恼都会过去',
-            '保持积极心态',
-            '世界因你而美好',
-            '你的笑容很温暖',
-            '今天过得怎么样？',
-            '要好好吃饭哦',
-            '早点休息别熬夜',
-            '你是小太阳呀',
-            '保持可爱～',
-            '明天会更好',
-            '记得想我哦',
-            '你值得所有美好',
-            '保持好心情'
+        // ======================= 奥特曼祝福语库 =======================
+        const blessingList = [
+            "✨ 接收来自光之战士的祝福吧✨",
+            "🔥 光之战士为你祝福：希望与力量永不熄灭！🔥",
+            "💫 奥特曼之光守护你，愿你平安喜乐，所向披靡！💫",
+            "🌟 相信光，相信奇迹！祝你每一天都闪闪发光！🌟",
+            "⚡ 这份光之祝福传递给你：愿你拥有迪迦的温柔，赛罗的坚韧！⚡",
+            "💖 奥特曼说：不要放弃，你就是自己的英雄！祝你万事胜意！💖",
+            "🌠 祝福你的梦想像奥特曼的斯派修姆光线，冲破一切阻碍！🌠",
+            "🎉 光之国送来祝福：愿你健康、快乐，所有烦恼都被M87光线击碎！🎉",
+            "🌞 奥特曼向你挥手：让勇气和爱心成为你的铠甲，幸福永远相随！🌞",
+            "⭐️ 新的光芒已经降临！祝你前程似锦，心中永存光之力量！⭐️"
         ];
 
-        let windowsCreated = 0;
-        const totalWindows = 50; // 可以调整弹窗数量
-        let surpriseInterval;
+      
+        const ultramanImageList = [
+            "https://img0.baidu.com/it/u=3834725922,205812179&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=1067",   // 示例特摄风
+            "https://img1.baidu.com/it/u=3363474797,138322965&fm=253&app=138&f=JPEG?w=813&h=800",   // 科幻英雄感
+            "https://b0.bdstatic.com/ugc/a1SaVhgO1jKExUluIWhbEg5cea5db7eff7ad3d18a4af1fc1ff7ff0.jpg",   // 城市英雄
+            "https://img2.baidu.com/it/u=2757703924,2803881346&fm=253&app=138&f=JPEG?w=894&h=800",   // 战士背影
+            "https://img0.baidu.com/it/u=4060175284,2640758930&fm=253&app=138&f=JPEG?w=1025&h=727"       // 科技铠甲
+        ];
 
-        function createSurpriseWindow() {
-            if (windowsCreated >= totalWindows) {
-                clearInterval(surpriseInterval);
-                // 15秒后关闭所有窗口
-                setTimeout(closeAllWindows, 15000);
-                return;
+       
+
+        let currentImageIndex = 0;      // 当前显示的图片索引
+        let lastBlessIndex = -1;         // 上次祝福索引
+
+        // DOM 元素
+        const blessingMsgDiv = document.getElementById('blessingMessage');
+        const blessBtn = document.getElementById('blessBtn');
+        const ultramanArea = document.getElementById('ultramanClickArea');
+        const ultramanImage = document.getElementById('ultramanImage');
+
+        // 获取随机祝福（避免连续相同）
+        function getRandomBlessing() {
+            let newIndex = Math.floor(Math.random() * blessingList.length);
+            if (blessingList.length > 1 && newIndex === lastBlessIndex) {
+                newIndex = (newIndex + 1) % blessingList.length;
             }
-
-            const windowElement = document.createElement('div');
-            windowElement.className = 'surprise-window';
-
-            // 随机位置
-            const screenWidth = window.innerWidth;
-            const screenHeight = window.innerHeight;
-            const randomX = Math.floor(Math.random() * (screenWidth - 240));
-            const randomY = Math.floor(Math.random() * (screenHeight - 50));
-
-            // 随机消息
-            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-
-            windowElement.style.left = randomX + 'px';
-            windowElement.style.top = randomY + 'px';
-            windowElement.textContent = randomMessage;
-
-            // 点击窗口可以关闭单个窗口
-            windowElement.onclick = function () {
-                this.remove();
-            };
-
-            document.body.appendChild(windowElement);
-            windowsCreated++;
+            lastBlessIndex = newIndex;
+            return blessingList[newIndex];
         }
 
-        function startSurprise() {
-            // 隐藏主消息
-            document.querySelector('.main-message').style.display = 'none';
-
-            // 开始创建弹窗
-            surpriseInterval = setInterval(createSurpriseWindow, 100);
+        // 获取随机图片索引（避免和当前相同，让每次点击都有“新画”的感觉）
+        function getRandomImageIndex() {
+            if (ultramanImageList.length === 1) return 0;
+            let newIndex = Math.floor(Math.random() * ultramanImageList.length);
+            while (newIndex === currentImageIndex) {
+                newIndex = Math.floor(Math.random() * ultramanImageList.length);
+            }
+            return newIndex;
         }
 
-        function closeAllWindows() {
-            const windows = document.querySelectorAll('.surprise-window');
-            windows.forEach(window => {
-                window.remove();
+        // 更换图片（“画”一张新奥特曼）
+        function changeUltramanImage() {
+            if (!ultramanImageList.length) return;
+            const newIndex = getRandomImageIndex();
+            currentImageIndex = newIndex;
+            const newImageUrl = ultramanImageList[currentImageIndex];
+            // 添加淡入淡出效果
+            ultramanImage.style.opacity = '0.6';
+            setTimeout(() => {
+                ultramanImage.src = newImageUrl;
+                ultramanImage.style.opacity = '1';
+            }, 100);
+        }
+
+        // 图片闪光特效
+        function flashImage() {
+            if (!ultramanImage) return;
+            ultramanImage.classList.add('img-flash');
+            setTimeout(() => {
+                ultramanImage.classList.remove('img-flash');
+            }, 300);
+        }
+
+        // 生成光之粒子
+        function createSparkles(count) {
+            for (let i = 0; i < count; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('sparkle');
+                const icons = ['✨', '🌟', '⭐️', '💫', '⚡', '🔆', '💛', '🟡'];
+                spark.innerText = icons[Math.floor(Math.random() * icons.length)];
+                const x = Math.random() * window.innerWidth;
+                const y = window.innerHeight * 0.3 + Math.random() * window.innerHeight * 0.6;
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.fontSize = (1 + Math.random() * 1.6) + 'rem';
+                spark.style.opacity = '0.9';
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 750);
+            }
+        }
+
+        // 从图片中心发射一道光流到祝福卡片 (视觉特效)
+        function createBeamEffect() {
+            if (!ultramanImage) return;
+            const imgRect = ultramanImage.getBoundingClientRect();
+            const cardElem = document.querySelector('.blessing-card');
+            if (!cardElem) return;
+
+            const startX = imgRect.left + imgRect.width / 2;
+            const startY = imgRect.top + imgRect.height / 2;
+            const cardRect = cardElem.getBoundingClientRect();
+            const endX = cardRect.left + cardRect.width * 0.6;
+            const endY = cardRect.top + cardRect.height / 2;
+
+            const beamLine = document.createElement('div');
+            beamLine.style.position = 'fixed';
+            beamLine.style.width = '12px';
+            beamLine.style.height = '12px';
+            beamLine.style.background = 'radial-gradient(circle, #ffec80, #ffaa33, #ff884d)';
+            beamLine.style.borderRadius = '50%';
+            beamLine.style.filter = 'blur(4px)';
+            beamLine.style.left = startX + 'px';
+            beamLine.style.top = startY + 'px';
+            beamLine.style.zIndex = '1000';
+            beamLine.style.pointerEvents = 'none';
+            beamLine.style.transition = 'all 0.28s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+            document.body.appendChild(beamLine);
+
+            requestAnimationFrame(() => {
+                beamLine.style.left = endX + 'px';
+                beamLine.style.top = endY + 'px';
+                beamLine.style.width = '18px';
+                beamLine.style.height = '18px';
+                beamLine.style.opacity = '0.8';
             });
 
-            // 显示结束消息
-            const endMessage = document.createElement('div');
-            endMessage.className = 'main-message';
-            endMessage.innerHTML = `
-                <h1>💝 祝福送达完成 💝</h1>
-                <p>希望你能天天开心！</p>
-                <button class="start-btn" onclick="location.reload()">再来一次</button>
-            `;
-            document.body.appendChild(endMessage);
+            setTimeout(() => {
+                beamLine.remove();
+                // 在终点溅射小粒子
+                for (let i = 0; i < 12; i++) {
+                    const particle = document.createElement('div');
+                    particle.innerText = '✨';
+                    particle.style.position = 'fixed';
+                    particle.style.left = endX + (Math.random() - 0.5) * 45 + 'px';
+                    particle.style.top = endY + (Math.random() - 0.5) * 45 + 'px';
+                    particle.style.fontSize = '18px';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.opacity = '1';
+                    particle.style.transition = 'all 0.45s ease';
+                    document.body.appendChild(particle);
+                    setTimeout(() => {
+                        particle.style.opacity = '0';
+                        particle.style.transform = 'translateY(-35px)';
+                        setTimeout(() => particle.remove(), 450);
+                    }, 15);
+                }
+            }, 290);
         }
+
+        // 更新祝福（仅文字+特效，不换图片）
+        function updateBlessingOnly(triggerBeam = true) {
+            const newBless = getRandomBlessing();
+            blessingMsgDiv.style.opacity = '0';
+            setTimeout(() => {
+                blessingMsgDiv.innerText = newBless;
+                blessingMsgDiv.style.transition = 'opacity 0.2s';
+                blessingMsgDiv.style.opacity = '1';
+            }, 70);
+
+            flashImage();               // 图片闪一下表示接收到光
+            createSparkles(18);
+            if (triggerBeam) createBeamEffect();
+            if (navigator.vibrate) navigator.vibrate(40);
+        }
+
+        // 完整“画图+祝福”：更换奥特曼图片 + 刷新祝福语 + 特效
+        function drawNewUltramanAndBless() {
+            // 1. 换图片（画一张新奥特曼）
+            changeUltramanImage();
+            // 2. 换祝福
+            const newBless = getRandomBlessing();
+            blessingMsgDiv.style.opacity = '0';
+            setTimeout(() => {
+                blessingMsgDiv.innerText = newBless;
+                blessingMsgDiv.style.transition = 'opacity 0.2s';
+                blessingMsgDiv.style.opacity = '1';
+            }, 70);
+
+            // 3. 特效增强
+            flashImage();
+            createSparkles(25);          // 更多粒子庆祝新图
+            createBeamEffect();
+
+            // 额外给图片区域一个弹性缩放
+            if (ultramanArea) {
+                ultramanArea.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    if (ultramanArea) ultramanArea.style.transform = '';
+                }, 180);
+            }
+            if (navigator.vibrate) navigator.vibrate(60);
+        }
+
+        // 按钮点击事件（只换祝福，不换图片）
+        blessBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateBlessingOnly(true);
+        });
+
+        // 点击奥特曼图片区域：画一张新奥特曼图片 + 新祝福
+        ultramanArea.addEventListener('click', (e) => {
+            e.stopPropagation();
+            drawNewUltramanAndBless();
+        });
+
+        // 页面初始加载动画 + 确保图片列表存在
+        window.addEventListener('load', () => {
+            // 随机初始祝福
+            const initMsg = blessingList[Math.floor(Math.random() * blessingList.length)];
+            blessingMsgDiv.innerText = initMsg;
+            lastBlessIndex = blessingList.indexOf(initMsg);
+            // 设定当前图片索引为0（即第一张）
+            currentImageIndex = 0;
+            if (ultramanImageList.length) {
+                ultramanImage.src = ultramanImageList[0];
+            }
+            setTimeout(() => {
+                createSparkles(15);
+                flashImage();
+            }, 300);
+        });
+
+        // 让图片区域有轻微的上下漂浮 (生动效果)
+        let floatDirection = 1;
+        let floatPos = 0;
+        setInterval(() => {
+            if (ultramanArea && !ultramanArea.style.transform?.includes('scale')) {
+                floatPos += 1.2 * floatDirection;
+                if (floatPos > 5) floatDirection = -1;
+                if (floatPos < -3) floatDirection = 1;
+                // 注意避免覆盖点击时的transform
+                if (!ultramanArea.style.transform || ultramanArea.style.transform === 'translateY(0px)' || ultramanArea.style.transform === '') {
+                    ultramanArea.style.transform = `translateY(${floatPos}px)`;
+                } else if (ultramanArea.style.transform.includes('translateY')) {
+                    ultramanArea.style.transform = `translateY(${floatPos}px)`;
+                }
+            }
+        }, 1800);
+
+        // 随机背景星光
+        setInterval(() => {
+            if (Math.random() > 0.75) {
+                createSparkles(2);
+            }
+        }, 3800);
     </script>
 </body>
 
